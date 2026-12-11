@@ -1,0 +1,19 @@
+--- a/debian/control
++++ b/debian/control
+@@ -3,7 +3,6 @@
+ Maintainer: Debian Kernel Team <debian-kernel@lists.debian.org>
+ Uploaders: Thomas Lange <lange@debian.org>, Benjamin Drung <bdrung@debian.org>
+ Build-Depends: debhelper-compat (= 14),
+-               3cpio [!alpha !hppa !m68k !sh4] <!nocheck>,
+                asciidoctor,
+                bash-completion,
+                cpio <!nocheck>,
+@@ -21,7 +20,7 @@
+ Package: dracut-core
+ Architecture: any
+ Multi-Arch: foreign
+-Depends: 3cpio | cpio,
++Depends: cpio,
+          dracut-install (= ${binary:Version}),
+          e2fsprogs,
+          kmod,

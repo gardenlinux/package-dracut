@@ -1,5 +1,5 @@
---- a/modules.d/01fips/fips.sh
-+++ b/modules.d/01fips/fips.sh
+--- a/modules.d/11fips/fips.sh
++++ b/modules.d/11fips/fips.sh
 @@ -79,6 +79,75 @@ mount_boot() {
      fi
  }
@@ -87,18 +87,18 @@
              do_rhevh_check /run/initramfs/live/vmlinuz0 || return 1
          elif [ -e "/run/initramfs/live/isolinux/vmlinuz0" ]; then
              do_rhevh_check /run/initramfs/live/isolinux/vmlinuz0 || return 1
---- a/modules.d/01fips/module-setup.sh
-+++ b/modules.d/01fips/module-setup.sh
-@@ -59,7 +59,7 @@ install() {
+--- a/modules.d/11fips/module-setup.sh
++++ b/modules.d/11fips/module-setup.sh
+@@ -59,7 +59,7 @@
      inst_hook pre-udev 01 "$moddir/fips-load-crypto.sh"
      inst_script "$moddir/fips.sh" /sbin/fips.sh
- 
--    inst_multiple sha512hmac rmmod insmod mount uname umount grep sed cut find sort cat tail tr
+
+-    inst_multiple rmmod insmod mount uname umount grep sed cut find sort cat tail tr
 +    inst_multiple sha512hmac rmmod insmod mount uname umount grep sed cut find sort cat tail tr mktemp lsblk awk objcopy
- 
-     inst_simple /etc/system-fips
- 
-@@ -75,4 +75,7 @@ install() {
+
+     inst_multiple -o sha512hmac
+
+@@ -77,4 +77,7 @@
          mod=${mod%\"}
          inst_simple "$mod/fips.so"
      }
